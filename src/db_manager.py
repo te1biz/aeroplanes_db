@@ -6,7 +6,7 @@ import psycopg2
 class DBManager:
     """Класс для работы с данными о странах и самолетах в PostgreSQL."""
 
-    def __init__(self, db_params: dict[str, str]) -> None:
+    def __init__(self, db_params: dict[str, Any]) -> None:
         self.db_params = db_params
 
     def _execute_query(self, query: str, params: tuple[Any, ...] | None = None) -> list[tuple[Any, ...]]:
@@ -14,7 +14,8 @@ class DBManager:
         with psycopg2.connect(**self.db_params) as conn:
             with conn.cursor() as cur:
                 cur.execute(query, params)
-                return cur.fetchall()
+                rows: list[tuple[Any, ...]] = cur.fetchall()
+                return rows
 
     def get_countries_and_aeroplanes_count(self) -> list[tuple[str, int]]:
         """Получает список всех стран и количество самолетов в их воздушных пространствах."""

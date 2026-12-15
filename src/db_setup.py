@@ -3,12 +3,11 @@ from typing import Any
 import psycopg2
 
 
-def create_tables(db_params: dict[str, str]) -> None:
+def create_tables(db_params: dict[str, Any]) -> None:
     """Создает таблицы countries и aeroplanes в PostgreSQL."""
     with psycopg2.connect(**db_params) as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                """
+            cur.execute("""
                 CREATE TABLE IF NOT EXISTS countries (
                     country_id SERIAL PRIMARY KEY,
                     country_name VARCHAR(100) UNIQUE NOT NULL,
@@ -17,10 +16,8 @@ def create_tables(db_params: dict[str, str]) -> None:
                     lomin FLOAT NOT NULL,
                     lomax FLOAT NOT NULL
                 );
-                """
-            )
-            cur.execute(
-                """
+                """)
+            cur.execute("""
                 CREATE TABLE IF NOT EXISTS aeroplanes (
                     aeroplane_id SERIAL PRIMARY KEY,
                     icao24 VARCHAR(20) NOT NULL,
@@ -32,12 +29,11 @@ def create_tables(db_params: dict[str, str]) -> None:
                     velocity FLOAT,
                     country_id INT REFERENCES countries(country_id) ON DELETE CASCADE
                 );
-                """
-            )
+                """)
         conn.commit()
 
 
-def clear_tables(db_params: dict[str, str]) -> None:
+def clear_tables(db_params: dict[str, Any]) -> None:
     """Очищает таблицы перед повторной загрузкой актуальных данных."""
     with psycopg2.connect(**db_params) as conn:
         with conn.cursor() as cur:
@@ -46,7 +42,7 @@ def clear_tables(db_params: dict[str, str]) -> None:
 
 
 def insert_country_and_aeroplanes(
-    db_params: dict[str, str],
+    db_params: dict[str, Any],
     country_data: dict[str, Any],
     aeroplanes_data: list[dict[str, Any]],
 ) -> None:

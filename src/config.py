@@ -1,11 +1,12 @@
 import os
+from typing import Any
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
-def get_db_config() -> dict[str, str]:
+def get_db_config() -> dict[str, Any]:
     """Возвращает параметры подключения к PostgreSQL из .env."""
     return {
         "host": os.getenv("DB_HOST", "localhost"),
